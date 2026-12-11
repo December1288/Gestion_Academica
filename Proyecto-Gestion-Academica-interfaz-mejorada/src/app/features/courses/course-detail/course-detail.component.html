@@ -1,0 +1,28 @@
+<a class="back-link" routerLink="/courses">← Volver a cursos</a>
+
+@if (loading()) {
+  <p class="empty">Cargando curso…</p>
+} @else {
+  @if (course(); as c) {
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">DETALLE DEL CURSO</p>
+      <h1>{{ c.name }}</h1>
+      <p class="muted">Código: {{ c.id }}</p>
+    </div>
+    <span [appStatusBadge]="c.status">{{ c.status }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <article class="stat-card"><span class="stat-label">Docente</span><b>{{ c.teacher }}</b></article>
+    <article class="stat-card"><span class="stat-label">Modalidad</span><b>{{ c.modality }}</b></article>
+    <article class="stat-card"><span class="stat-label">Estudiantes matriculados</span><b>{{ c.students }}</b></article>
+  </div>
+  } @else {
+  <div class="state-card">
+    <span class="state-code">404</span>
+    <h1>Curso no encontrado</h1>
+    <p class="muted">El curso solicitado no existe o fue eliminado.</p>
+  </div>
+}
+}

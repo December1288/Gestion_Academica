@@ -1,0 +1,62 @@
+<div class="page-head">
+  <div>
+    <p class="eyebrow">COMUNIDAD INSTITUCIONAL</p>
+    <h1>Gestión de usuarios</h1>
+    <p class="muted">Administra perfiles y permisos de acceso.</p>
+  </div>
+  <button type="button" class="primary" (click)="openCreate()">＋ Nuevo usuario</button>
+</div>
+
+<div class="toolbar">
+  <span>♙ &nbsp; {{ users().length }} usuarios registrados</span>
+  <input class="search" placeholder="Buscar por nombre o correo…" [(ngModel)]="query" name="query" />
+</div>
+
+<div class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>USUARIO</th>
+        <th>CORREO</th>
+        <th>ROL</th>
+        <th>ESTADO</th>
+        <th>ACCIONES</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users() | search: query : ['name', 'email']; track user.id) {
+        <tr>
+          <td>
+            <div class="user-cell">
+              <span class="avatar soft">{{ user.name | initials }}</span>
+              <b>{{ user.name }}</b>
+            </div>
+          </td>
+          <td>{{ user.email }}</td>
+          <td><span class="role-pill">{{ user.role | roleLabel }}</span></td>
+          <td><span [appStatusBadge]="user.status">{{ user.status }}</span></td>
+          <td>
+            <button type="button" class="icon-button" title="Editar" (click)="openEdit(user)">✎</button>
+            <button
+              type="button"
+              class="icon-button danger-text"
+              title="Eliminar"
+              [disabled]="user.id === auth.user()?.id"
+              (click)="remove(user)"
+            >⌫</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (loading()) {
+    <p class="empty">Cargando usuarios…</p>
+  } @else if (!users().length) {
+    <p class="empty">No hay usuarios. Verifica que la API esté en ejecución.</p>
+  }
+</div>
+
+@if (formOpen()) {
+  <app-user-form [user]="editing()" [saving]="saving()" (saved)="save($event)" (closed)="closeForm()" />
+}

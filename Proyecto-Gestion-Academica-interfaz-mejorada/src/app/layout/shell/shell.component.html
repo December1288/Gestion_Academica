@@ -1,0 +1,47 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-mark">A</span>
+      <span>Académica<small>GESTIÓN INSTITUCIONAL</small></span>
+    </a>
+
+    <div class="nav-label">MENÚ PRINCIPAL</div>
+    <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">▦ <span>Panel general</span></a>
+    <a *appHasRole="permissions.courses" class="nav-link" routerLink="/courses" routerLinkActive="active">▤ <span>Cursos</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/users" routerLinkActive="active">♙ <span>Usuarios</span></a>
+    <div class="nav-label" *appHasRole="permissions.users">ADMINISTRACIÓN ACADÉMICA</div>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/roles">◇ <span>Roles</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/usuarios">♙ <span>Usuarios del esquema</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/docentes">▣ <span>Docentes</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/alumnos">♧ <span>Alumnos</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/secciones">▦ <span>Secciones</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/matriculas">▤ <span>Matrículas</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/cursos">▧ <span>Cursos académicos</span></a>
+    <a *appHasRole="permissions.users" class="nav-link" routerLink="/academic/notas">✎ <span>Notas</span></a>
+    <a *appHasRole="permissions.courses" class="nav-link" routerLink="/grades">✎ <span>Gestionar notas</span></a>
+    <a *appHasRole="[Role.Estudiante]" class="nav-link" routerLink="/my-courses">▧ <span>Mis cursos</span></a>
+    <a *appHasRole="[Role.Estudiante]" class="nav-link" routerLink="/my-grades">✓ <span>Mis notas</span></a>
+
+    <div class="side-note">Sistema académico<br /><b>Periodo 2026-II</b></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="crumb">Institución /</span> <b>Portal académico</b></div>
+      <div class="profile">
+        <span class="avatar">{{ auth.user()?.name | initials }}</span>
+        <span>
+          <b>{{ auth.user()?.name }}</b>
+          <small>{{ auth.user()?.role | roleLabel }}</small>
+        </span>
+        <button type="button" class="link-button" (click)="logout()">Salir ↗</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet />
+    </section>
+
+    <footer>Portal de Gestión Académica <span>© 2026 · Escuela de Tecnología</span></footer>
+  </main>
+</div>

@@ -1,0 +1,57 @@
+<div class="page-head">
+  <div>
+    <p class="eyebrow">CATÁLOGO ACADÉMICO</p>
+    <h1>Gestión de cursos</h1>
+    <p class="muted">Organiza la oferta académica de tu institución.</p>
+  </div>
+  @if (canManage) { <button type="button" class="primary" (click)="openCreate()">＋ Nuevo curso</button> }
+</div>
+
+<div class="toolbar">
+  <span>▤ &nbsp; {{ courses().length }} cursos registrados</span>
+  <input class="search" placeholder="Buscar por curso o docente…" [(ngModel)]="query" name="query" />
+</div>
+
+<div class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>CURSO</th>
+        <th>DOCENTE</th>
+        <th>MODALIDAD</th>
+        <th>ESTUDIANTES</th>
+        <th>ESTADO</th>
+        @if (canManage) { <th>ACCIONES</th> }
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of courses() | search: query : ['name', 'teacher']; track course.id) {
+        <tr>
+          <td>
+            @if (canManage) { <a class="table-link" [routerLink]="['/courses', course.id]">{{ course.name }}</a> }
+            @else { {{ course.name }} }
+            @if (canManage) { <small class="subcell">ID: {{ course.id }}</small> }
+          </td>
+          <td>{{ course.teacher }}</td>
+          <td>{{ course.modality }}</td>
+          <td>{{ course.students }}</td>
+          <td><span [appStatusBadge]="course.status">{{ course.status }}</span></td>
+          @if (canManage) { <td>
+            <button type="button" class="icon-button" title="Editar" (click)="openEdit(course)">✎</button>
+            <button type="button" class="icon-button danger-text" title="Eliminar" (click)="remove(course)">⌫</button>
+          </td> }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (loading()) {
+    <p class="empty">Cargando cursos…</p>
+  } @else if (!courses().length) {
+    <p class="empty">No hay cursos registrados. Si esperabas verlos, verifica que la API esté en ejecución.</p>
+  }
+</div>
+
+@if (formOpen()) {
+  <app-course-form [course]="editing()" [saving]="saving()" (saved)="save($event)" (closed)="closeForm()" />
+}

@@ -1,0 +1,51 @@
+<div class="modal-backdrop">
+  <form class="modal" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="section-title">
+      <h2>{{ isEditing ? 'Editar' : 'Nuevo' }} usuario</h2>
+      <button type="button" class="icon-button" aria-label="Cerrar" (click)="closed.emit()">✕</button>
+    </div>
+
+    <label for="name">Nombre completo</label>
+    <input id="name" formControlName="name" [class.invalid]="errorOf('name')" />
+    @if (errorOf('name'); as message) { <small class="field-error">{{ message }}</small> }
+
+    <label for="email">Correo electrónico</label>
+    <input id="email" type="email" formControlName="email" [class.invalid]="errorOf('email')" />
+    @if (form.controls.email.pending) {
+      <small class="field-hint">Verificando disponibilidad…</small>
+    } @else {
+      @if (errorOf('email'); as message) {
+        <small class="field-error">{{ message }}</small>
+      }
+    }
+
+    <label for="role">Rol de acceso</label>
+    <select id="role" formControlName="role">
+      @for (role of roles; track role.value) {
+        <option [value]="role.value">{{ role.label }}</option>
+      }
+    </select>
+
+    <label for="status">Estado</label>
+    <select id="status" formControlName="status">
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+
+    <label for="password">{{ isEditing ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</label>
+    <input id="password" type="password" formControlName="password" autocomplete="new-password" [class.invalid]="errorOf('password')" />
+    @if (errorOf('password'); as message) {
+      <small class="field-error">{{ message }}</small>
+    } @else {
+      <small class="field-hint">Mínimo 8 caracteres, con mayúscula, minúscula y número.</small>
+    }
+
+    <div class="modal-actions">
+      <button type="button" class="secondary" (click)="closed.emit()">Cancelar</button>
+      <button type="submit" class="primary" [disabled]="saving() || form.pending">
+        {{ saving() ? 'Guardando…' : 'Guardar usuario' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,315 @@
+{
+  "courses": [
+    {
+      "id": "c1",
+      "name": "Desarrollo de Interfaces III",
+      "teacher": "María Torres",
+      "modality": "Presencial",
+      "students": 28,
+      "status": "Activo"
+    },
+    {
+      "id": "c2",
+      "name": "Programación Web",
+      "teacher": "Luis Rojas",
+      "modality": "Virtual",
+      "students": 35,
+      "status": "Activo"
+    },
+    {
+      "id": "c3",
+      "name": "Base de Datos II",
+      "teacher": "Carla Mendoza",
+      "modality": "Híbrido",
+      "students": 22,
+      "status": "Activo"
+    },
+    {
+      "id": "c4",
+      "name": "Gestión de Proyectos TI",
+      "teacher": "María Torres",
+      "modality": "Virtual",
+      "students": 18,
+      "status": "Inactivo"
+    },
+    {
+      "id": "cmx5kcvwe",
+      "name": "Innovacion Centrada en personas",
+      "teacher": "Raul Rojas Palomino",
+      "modality": "Virtual",
+      "students": 40,
+      "status": "Activo"
+    }
+  ],
+  "users": [
+    {
+      "id": "u0",
+      "name": "Administrador General",
+      "email": "admin@idat.edu.pe",
+      "role": "admin",
+      "status": "Activo",
+      "passwordHash": "7c406954f1b7245a229fa0861383c18d:884cd4698a95fc7e7847997b1632930daffd6540b8be2a274d5ba2de1c51585144e2306c943bf5bf80b6928a0f8f766015ac95542b6a1ddf6a7878f46278015d"
+    },
+    {
+      "id": "u1",
+      "name": "María Torres",
+      "email": "maria@idat.edu.pe",
+      "role": "profesor",
+      "status": "Activo",
+      "passwordHash": "a58465ecd6e0b01598ed9dbbd8146e24:ed6fec5fb35599b29034751444825cc380fc5ac0fbe4f7e372b7a480ade4c8191b0e1e4f550d243252f779f1eca4bd8539f31fdfb85629ff20b0b3432c3bbf55"
+    },
+    {
+      "id": "u2",
+      "name": "Luis Rojas",
+      "email": "luis@idat.edu.pe",
+      "role": "profesor",
+      "status": "Activo",
+      "passwordHash": "c0b6708ae83d5c2a71409e5a5b77f485:4cf1b1cd89864d8433d6f6d53333702576e446e03c99ca48cf4bc62e2aad0b28dc10fded0a92d50ac6d2f16a990889ebb1d2eb90d2a0eddbc617edc2eaa91498"
+    },
+    {
+      "id": "u3",
+      "name": "Ana Salas",
+      "email": "ana@idat.edu.pe",
+      "role": "estudiante",
+      "status": "Activo",
+      "passwordHash": "032aa369ecd1f68d500665909753395f:26323afff41f727a3939cc8d5db61ebcddb62c6d9b88e862dd783cecaea7c4f69e9ef4b61371268ef1c863cd72b94ae8add6dd58fdab940b0caea8790ce9a31b"
+    },
+    {
+      "id": "u4",
+      "name": "Carlos Vega",
+      "email": "carlos@idat.edu.pe",
+      "role": "estudiante",
+      "status": "Activo",
+      "passwordHash": "b4815f152121029b0cd04c1bd2d85719:9efc347d3973517f81b50c30c3e856eb58a68e2e1d26115411aac3f96ec766080e59eb0d8db0e43a61fd90d5ebac728a7240e330d3b0fcac329445e0e5f2e5b0"
+    },
+    {
+      "id": "u5",
+      "name": "Carla Mendoza",
+      "email": "carla@idat.edu.pe",
+      "role": "profesor",
+      "status": "Activo",
+      "passwordHash": "82a8201db78ba78ad0e160b13f61c66f:9a0fb21b8d583fb0f4fa09dc1405e87238dc5200858a9369f141d350652d472c1eb79530612901dd2b54564273b532c6a5bae6217efffed0490ea0d87b5bd1b2"
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "nombre_rol": "admin",
+      "descripcion": "Administración del sistema"
+    },
+    {
+      "id": 2,
+      "nombre_rol": "profesor",
+      "descripcion": "Gestión de calificaciones"
+    },
+    {
+      "id": 3,
+      "nombre_rol": "estudiante",
+      "descripcion": "Consulta académica"
+    }
+  ],
+  "academicUsers": [
+    {
+      "id_rol": 1,
+      "email": "admin@idat.edu.pe",
+      "estado": 1,
+      "apellido": "General",
+      "nombre": "Administrador",
+      "password_hash": "7c406954f1b7245a229fa0861383c18d:884cd4698a95fc7e7847997b1632930daffd6540b8be2a274d5ba2de1c51585144e2306c943bf5bf80b6928a0f8f766015ac95542b6a1ddf6a7878f46278015d",
+      "id": 1,
+      "dni": "10000000"
+    },
+    {
+      "id_rol": 2,
+      "email": "maria@idat.edu.pe",
+      "estado": 1,
+      "apellido": "Torres",
+      "nombre": "María",
+      "password_hash": "a58465ecd6e0b01598ed9dbbd8146e24:ed6fec5fb35599b29034751444825cc380fc5ac0fbe4f7e372b7a480ade4c8191b0e1e4f550d243252f779f1eca4bd8539f31fdfb85629ff20b0b3432c3bbf55",
+      "id": 2,
+      "dni": "10000001"
+    },
+    {
+      "id_rol": 2,
+      "email": "luis@idat.edu.pe",
+      "estado": 1,
+      "apellido": "Rojas",
+      "nombre": "Luis",
+      "password_hash": "c0b6708ae83d5c2a71409e5a5b77f485:4cf1b1cd89864d8433d6f6d53333702576e446e03c99ca48cf4bc62e2aad0b28dc10fded0a92d50ac6d2f16a990889ebb1d2eb90d2a0eddbc617edc2eaa91498",
+      "id": 3,
+      "dni": "10000002"
+    },
+    {
+      "id_rol": 3,
+      "email": "ana@idat.edu.pe",
+      "estado": 1,
+      "apellido": "Salas",
+      "nombre": "Ana",
+      "password_hash": "032aa369ecd1f68d500665909753395f:26323afff41f727a3939cc8d5db61ebcddb62c6d9b88e862dd783cecaea7c4f69e9ef4b61371268ef1c863cd72b94ae8add6dd58fdab940b0caea8790ce9a31b",
+      "id": 4,
+      "dni": "10000003"
+    },
+    {
+      "id_rol": 3,
+      "email": "carlos@idat.edu.pe",
+      "estado": 1,
+      "apellido": "Vega",
+      "nombre": "Carlos",
+      "password_hash": "b4815f152121029b0cd04c1bd2d85719:9efc347d3973517f81b50c30c3e856eb58a68e2e1d26115411aac3f96ec766080e59eb0d8db0e43a61fd90d5ebac728a7240e330d3b0fcac329445e0e5f2e5b0",
+      "id": 5,
+      "dni": "10000004"
+    },
+    {
+      "id_rol": 2,
+      "email": "carla@idat.edu.pe",
+      "estado": 1,
+      "apellido": "Mendoza",
+      "nombre": "Carla",
+      "password_hash": "82a8201db78ba78ad0e160b13f61c66f:9a0fb21b8d583fb0f4fa09dc1405e87238dc5200858a9369f141d350652d472c1eb79530612901dd2b54564273b532c6a5bae6217efffed0490ea0d87b5bd1b2",
+      "id": 6,
+      "dni": "10000005"
+    }
+  ],
+  "teachers": [
+    {
+      "id": 1,
+      "especialidad": "Desarrollo de sistemas",
+      "telefono": "999999999",
+      "grado_academico": "Profesional",
+      "id_usuario": null
+    },
+    {
+      "id": 2,
+      "especialidad": "Desarrollo de sistemas",
+      "telefono": "999999999",
+      "grado_academico": "Profesional",
+      "id_usuario": null
+    },
+    {
+      "id": 3,
+      "especialidad": "Desarrollo de sistemas",
+      "telefono": "999999999",
+      "grado_academico": "Profesional",
+      "id_usuario": null
+    }
+  ],
+  "students": [
+    {
+      "id": 1,
+      "fecha_nacimiento": "2005-01-01",
+      "telefono": "988888888",
+      "dni_apoderado": "12345678",
+      "id_usuario": 4
+    },
+    {
+      "id": 2,
+      "fecha_nacimiento": "2005-01-01",
+      "telefono": "988888888",
+      "dni_apoderado": "12345678",
+      "id_usuario": 5
+    }
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "capacidad_maxima": 40,
+      "estado": 1,
+      "periodo_academico": "2026-II",
+      "nombre_seccion": "A"
+    },
+    {
+      "id": 2,
+      "capacidad_maxima": 40,
+      "estado": 1,
+      "periodo_academico": "2026-II",
+      "nombre_seccion": "B"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "id_alumno": 1,
+      "estado": 1,
+      "fecha_matricula": "2026-08-01",
+      "id_seccion": 1
+    },
+    {
+      "id": 2,
+      "id_alumno": 2,
+      "estado": 1,
+      "fecha_matricula": "2026-08-01",
+      "id_seccion": 1
+    }
+  ],
+  "academicCourses": [
+    {
+      "descripcion": "Curso del periodo académico",
+      "nombre": "Desarrollo de Interfaces III",
+      "estado": 1,
+      "id_seccion": 1,
+      "fecha_creacion": "2026-12-04T21:55:25.6858709-05:00",
+      "id": 1
+    },
+    {
+      "descripcion": "Curso del periodo académico",
+      "nombre": "Programación Web",
+      "estado": 1,
+      "id_seccion": 2,
+      "fecha_creacion": "2026-12-04T21:55:25.6940289-05:00",
+      "id": 2
+    },
+    {
+      "descripcion": "Curso del periodo académico",
+      "nombre": "Base de Datos II",
+      "estado": 1,
+      "id_seccion": 1,
+      "fecha_creacion": "2026-12-04T21:55:25.6941829-05:00",
+      "id": 3
+    },
+    {
+      "descripcion": "Curso del periodo académico",
+      "nombre": "Gestión de Proyectos TI",
+      "estado": 0,
+      "id_seccion": 2,
+      "fecha_creacion": "2026-12-04T21:55:25.6942897-05:00",
+      "id": 4
+    },
+    {
+      "descripcion": "Curso del periodo académico",
+      "nombre": "Innovacion Centrada en personas",
+      "estado": 1,
+      "id_seccion": 1,
+      "fecha_creacion": "2026-12-04T21:55:25.6943748-05:00",
+      "id": 5
+    }
+  ],
+  "grades": [
+    {
+      "id_curso": 1,
+      "calificacion": 16.5,
+      "fecha_registro": "2026-12-04T21:55:25.6944572-05:00",
+      "ponderacion": 30,
+      "nombre_evaluacion": "Evaluación 1",
+      "id_alumno": 1,
+      "id": 1
+    },
+    {
+      "id_curso": 1,
+      "calificacion": 18,
+      "fecha_registro": "2026-12-04T21:55:25.6945326-05:00",
+      "ponderacion": 30,
+      "nombre_evaluacion": "Evaluación 2",
+      "id_alumno": 1,
+      "id": 2
+    },
+    {
+      "id_curso": 1,
+      "calificacion": 17,
+      "fecha_registro": "2026-12-04T21:55:25.6946298-05:00",
+      "ponderacion": 40,
+      "nombre_evaluacion": "Evaluación 3",
+      "id_alumno": 1,
+      "id": 3
+    }
+  ]
+}

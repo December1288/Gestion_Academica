@@ -1,0 +1,30 @@
+<div class="page-head">
+  <div>
+    <p class="eyebrow">PANEL DE ADMINISTRACIÓN</p>
+    <h1>Panel general</h1>
+    <p class="muted">Hola, {{ auth.user()?.name }}. Aquí tienes el estado de tu institución.</p>
+  </div>
+  <span class="date-pill">◷ &nbsp; Periodo 2026-II</span>
+</div>
+
+<div class="stats">
+  <app-stat-card icon="▤" color="purple" label="Cursos activos" [value]="activeCourses()" hint="Oferta académica vigente" />
+  <app-stat-card icon="♙" color="blue" label="Usuarios registrados" [value]="users().length" hint="En todos los perfiles" />
+  <app-stat-card icon="◎" color="green" label="Matrículas" [value]="enrollments()" hint="Estudiantes en cursos" />
+  <app-stat-card icon="↗" color="amber" label="Promedio por curso" [value]="averageStudents()" hint="Estudiantes por curso" />
+</div>
+
+<div class="section-title">
+  <div>
+    <h2>Actividad académica</h2>
+    <p class="muted">Cursos con mayor número de estudiantes</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <p class="empty">Cargando información…</p>
+} @else {
+  <app-course-table [courses]="topCourses()" [linkToDetail]="true" emptyMessage="Aún no hay cursos registrados." />
+}
+
+<div class="tip">✦ &nbsp; <span><b>Consejo:</b> Administra cursos y usuarios desde el menú lateral.</span></div>

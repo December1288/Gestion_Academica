@@ -1,0 +1,27 @@
+<div class="page-head">
+  <div>
+    <p class="eyebrow">ESPACIO DEL ESTUDIANTE</p>
+    <h1>Oferta de cursos</h1>
+    <p class="muted">Hola, {{ auth.user()?.name }}. Revisa los cursos disponibles este periodo.</p>
+  </div>
+  <span class="date-pill">◷ &nbsp; Periodo 2026-II</span>
+</div>
+
+<div class="stats stats-3">
+  <app-stat-card icon="▤" color="purple" label="Cursos disponibles" [value]="availableCourses().length" hint="Oferta vigente" />
+  <app-stat-card icon="◎" color="green" label="Modalidad virtual" [value]="virtualCount()" hint="Cursos en línea" />
+  <app-stat-card icon="♙" color="blue" label="Tu perfil" value="Estudiante" hint="Acceso de consulta" />
+</div>
+
+<div class="section-title">
+  <div>
+    <h2>Cursos activos</h2>
+    <p class="muted">Información de solo lectura</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <p class="empty">Cargando información…</p>
+} @else {
+  <app-course-table [courses]="availableCourses()" emptyMessage="No hay cursos disponibles por ahora." />
+}

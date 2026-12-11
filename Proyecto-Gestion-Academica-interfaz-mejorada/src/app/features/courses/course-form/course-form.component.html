@@ -1,0 +1,39 @@
+<div class="modal-backdrop">
+  <form class="modal" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="section-title">
+      <h2>{{ course() ? 'Editar' : 'Nuevo' }} curso</h2>
+      <button type="button" class="icon-button" aria-label="Cerrar" (click)="closed.emit()">✕</button>
+    </div>
+
+    <label for="name">Nombre del curso</label>
+    <input id="name" formControlName="name" [class.invalid]="errorOf('name')" />
+    @if (errorOf('name'); as message) { <small class="field-error">{{ message }}</small> }
+
+    <label for="teacher">Docente</label>
+    <input id="teacher" formControlName="teacher" [class.invalid]="errorOf('teacher')" />
+    @if (errorOf('teacher'); as message) { <small class="field-error">{{ message }}</small> }
+
+    <label for="modality">Modalidad</label>
+    <select id="modality" formControlName="modality">
+      @for (modality of modalities; track modality) {
+        <option [value]="modality">{{ modality }}</option>
+      }
+    </select>
+
+    <label for="students">Número de estudiantes</label>
+    <input id="students" type="number" formControlName="students" [class.invalid]="errorOf('students')" />
+    @if (errorOf('students'); as message) { <small class="field-error">{{ message }}</small> }
+
+    <label for="status">Estado</label>
+    <select id="status" formControlName="status">
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+
+    <div class="modal-actions">
+      <button type="button" class="secondary" (click)="closed.emit()">Cancelar</button>
+      <button type="submit" class="primary" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar curso' }}</button>
+    </div>
+  </form>
+</div>
